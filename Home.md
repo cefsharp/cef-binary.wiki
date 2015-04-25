@@ -14,6 +14,7 @@ Repackaging `CEF` for use with `CefSharp` is relatively easy, the steps below sh
 - Extract the 32bit version into `<path-to-cef-binary>\cef_binary_3.y.z_windows32`
 - Extract the 64bit version into `<path-to-cef-binary>\cef_binary_3.y.z_windows64`
 - Ensure CMake is in the path
+- Edit `build.ps1` and update the CEF version and CEF package version based on the CEF version you downloaded.
 
 - Open powershell
 - Execute `build.ps1`
