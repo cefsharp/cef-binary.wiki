@@ -14,14 +14,14 @@ The downloading/building of `CEF` is very much an automated process. (Generating
 5. Change directory to `c:\cefsource`
 6. Set the `GYP` environment variables.
 
-```
-cd c:\cefsource
-# SET some GYP environment variables by typing
-set GYP_GENERATORS=ninja,msvs-ninja
-set GYP_MSVS_VERSION=2013
-```
+    ```
+    cd c:\cefsource
+    # SET some GYP environment variables by typing
+    set GYP_GENERATORS=ninja,msvs-ninja
+    set GYP_MSVS_VERSION=2013
+    ```
 
-You are now ready to run the `CEF` automated git workflow
+    You are now ready to run the `CEF` automated git workflow
 
 7. At your command prompt, execute the following (**Note** If you installed `Depot Tools` then it automatically installs `Python`):
 
