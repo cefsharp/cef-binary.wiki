@@ -1,3 +1,7 @@
+`CEF` provides detailed instructions for downloading an building from source. This article attempts to provide an abridged version relevant to building `CEF` on `Windows` which can later be repackaged for use with `CefSharp`.
+
+- [CEF Branching and Building](https://bitbucket.org/chromiumembedded/cef/wiki/BranchesAndBuilding.md#markdown-header-automated-method)
+
 Requirements:
 - <a target="_blank" href="http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up">Depot Tools</a> (Or use an existing `Python2.7` install and `depot_tools` will be downloaded automatically as part of the automated process).
 - Visual Studio 2013 Community or Professional Update 4
@@ -46,7 +50,9 @@ python automate-git.py --download-dir=c:\cefsource\source --branch=2272
 
 will download and build the cef branch # 2272
 
-Note that this script will also download the corresponding version of chromium which is needed to rebuild `CEF from source.
+By default the script builds a `32bit` version, to build a `64bit` version append the `--x64-build` command line argument.
+
+Note that this script will also download the corresponding version of `Chromium` which is needed to rebuild `CEF` from source.
 
 This script will run for a long time ( hours ) and when it is done you will find the `Chromium` and `CEF` sources in your `c:\cefsource` folder, binary distributions of `CEF` in `C:\cefsource\chromium\src\cef\binary_distrib`
 
