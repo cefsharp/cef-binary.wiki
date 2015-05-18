@@ -54,19 +54,18 @@ By default the script builds a `32bit` version, to build a `64bit` version appen
 
 Note that this script will also download the corresponding version of `Chromium` which is needed to rebuild `CEF` from source.
 
-This script will run for a long time ( hours ) and when it is done you will find the `Chromium` and `CEF` sources in your `c:\cefsource` folder, binary distributions of `CEF` in `C:\cefsource\chromium\src\cef\binary_distrib`
+This script will run for a long time ( hours ) and when it is done you will find the `Chromium` and `CEF` sources in your `c:\cefsource\source` folder, binary distributions of `CEF` in `C:\cefsource\source\chromium\src\cef\binary_distrib`
 
-You can patch `CEF` if you would like, by dropping patches in the `C:\cefsource\chromium\src\cef\patch\patches`
-and editing `C:\cefsource\chromium\src\cef\patch\patch.cfg`
+You can patch `CEF` if you would like, by dropping patches in the `C:\cefsource\source\chromium\src\cef\patch\patches`
+and editing `C:\cefsource\source\chromium\src\cef\patch\patch.cfg`
 
 #####To generate Visual Studio 2013 project files 
 
 ```
 # at your dos command prompt type
-cd C:\cefsource\chromium\src\cef
+cd C:\cefsource\source\cef
+cef_create_projects.bat
 ```
 
-and run the `cef_create_projects.bat` batch file ( by typing `cef_create_projects.bat` and pressing Enter)
-
 when that batch file has finished running, you will find the Visual Studio 2013 solution `cef.sln` under
-`C:\cefsource\chromium\src\cef` and all of the `CEF` Visual Studio Project files.
+`C:\cefsource\source\cef` and all of the `CEF` Visual Studio Project files.
