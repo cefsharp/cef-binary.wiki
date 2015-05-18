@@ -1,6 +1,7 @@
 `CEF` provides detailed instructions for downloading an building from source. This article attempts to provide an abridged version relevant to building `CEF` on `Windows` which can later be repackaged for use with `CefSharp`.
 
 - [CEF Branching and Building](https://bitbucket.org/chromiumembedded/cef/wiki/BranchesAndBuilding.md#markdown-header-automated-method)
+- [Install Depot Tools](https://www.chromium.org/developers/how-tos/install-depot-tools) - follow the `non-cygwin` instructions for `Windows`
 
 Requirements:
 - <a target="_blank" href="http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up">Depot Tools</a> (Or use an existing `Python2.7` install and `depot_tools` will be downloaded automatically as part of the automated process).
