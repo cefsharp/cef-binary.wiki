@@ -4,7 +4,7 @@
 - [Install Depot Tools](https://www.chromium.org/developers/how-tos/install-depot-tools) - follow the `non-cygwin` instructions for `Windows`
 
 Requirements:
-- <a target="_blank" href="http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up">Depot Tools</a> (Or use an existing `Python2.7` install and `depot_tools` will be downloaded automatically as part of the automated process).
+- <a target="_blank" href="http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up">Depot Tools</a>
 - Visual Studio 2013 Community or Professional Update 4
 - <a href="https://msdn.microsoft.com/en-us/windows/desktop/bg162891.aspx" target="_blank">Windows 8.1 SDK</a>
 - Lots of Drive Space and Memory!
@@ -12,7 +12,7 @@ Requirements:
 
 The downloading/building of `CEF` is very much an automated process. (Generating the `VS2013` project files is done manually)
 
-1. Install Depot Tools (optional should you already have a `Python2.7` install in your path)
+1. Install Depot Tools (Download zip, extract to folder, add to path, run gclient)
 2. Create a directory on a drive of your computer (for this tutorial we'll use `c:\cefsource`)
 3. Download the <a target="_blank" href="https://bitbucket.org/chromiumembedded/cef/raw/master/tools/automate/automate-git.py">automate.git.py</a> `Python` script to `c:\cefsource`
 4. Open a dos command prompt ( run as administrator )
