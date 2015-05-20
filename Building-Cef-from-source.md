@@ -42,7 +42,7 @@ The downloading/building of `CEF` is very much an automated process. (Generating
 
 9. Copy the `binary_distrib` folder to a safe place (`C:\cefsource\source\chromium\src\cef\binary_distrib`). It will be needed to repackage using the `cef-binary` project.
 
-10. Rinse and repeat building the `x64` variation by appending the `--x64-build` command line argument.
+10. Rinse and repeat building the `x64` variation by appending the `--x64-build --force-build` command line arguments.
 
 11. Copy the `x64` `binary_distrib` folder.
 
