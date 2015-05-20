@@ -48,17 +48,6 @@ The downloading/building of `CEF` is very much an automated process. (Generating
 
 12. Use the [cef-binary build instructions](https://github.com/cefsharp/cef-binary/wiki) with your newly created `x86` and `x64` packages to repackage `CEF` for use with `CefSharp`.
 
-### To generate Visual Studio 2013 project files 
-
-```
-# at your dos command prompt type
-cd C:\cefsource\source\cef
-cef_create_projects.bat
-```
-
-when that batch file has finished running, you will find the Visual Studio 2013 solution `cef.sln` under
-`C:\cefsource\source\cef` and all of the `CEF` Visual Studio Project files.
-
 ### Building a specific `CEF` Branch
 If you need to build a different branch of `CEF`, use:
 
@@ -71,6 +60,20 @@ python automate-git.py --download-dir=c:\cefsource\source --depot-tools-dir=c:\c
 ```
 python automate-git.py --download-dir=c:\cefsource\source --depot-tools-dir=c:\cefsource\depot_tools --branch=2272
 ```
+
+
+### To generate Visual Studio 2013 project files 
+
+```
+# at your dos command prompt type
+cd C:\cefsource\source\chromium\src\cef
+cef_create_projects.bat
+```
+
+when that batch file has finished running, you will find the `VS2013 Solution` `cef.sln` under
+`C:\cefsource\source\chromium\src\cef` and all of the `CEF` Visual Studio Project files.
+
+**NOTE** If you run this step sometime later you'll need to make sure the `GYP` environment variables from above are set otherwise it won't generate the `VS2013` files.
 
 ### Notes
 - `automate-git.py` will automatically download `depot_tools` by default. If you already have `Python 2.7` installed on your machine you can skip download `depot_tools` and just execute the script.
