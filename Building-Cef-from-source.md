@@ -3,13 +3,14 @@
 - [CEF Branching and Building](https://bitbucket.org/chromiumembedded/cef/wiki/BranchesAndBuilding.md#markdown-header-automated-method)
 - [Install Depot Tools](https://www.chromium.org/developers/how-tos/install-depot-tools) - follow the `non-cygwin` instructions for `Windows`
 
-Requirements:
+### Requirements:
 - <a target="_blank" href="http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up">Depot Tools</a>
 - Visual Studio 2013 Community or Professional Update 4
 - <a href="https://msdn.microsoft.com/en-us/windows/desktop/bg162891.aspx" target="_blank">Windows 8.1 SDK</a>
 - Lots of Drive Space and Memory!
 - and last but not least a lot of time on your hands
 
+### Build
 The downloading/building of `CEF` is very much an automated process. (Generating the `VS2013` project files is done manually)
 
 1. Create a directory on a drive of your computer (for this tutorial we'll use `c:\cefsource`)
@@ -30,37 +31,26 @@ The downloading/building of `CEF` is very much an automated process. (Generating
 
 7. At your command prompt, execute the following (**Note** If you installed `Depot Tools` then it automatically installs `Python`):
 
-```
-python automate-git.py --download-dir=c:\cefsource\source --depot-tools-dir=c:\cefsource\depot_tools
-```
+    ```
+    python automate-git.py --download-dir=c:\cefsource\source --depot-tools-dir=c:\cefsource\depot_tools
+    ```
 
-this will run the `automate-git.py` script and start downloading the sources needed to build cef into  `c:\cefsource\source` folder.
-The version of `CEF` that will be downloaded is the Dev Channel (`master`)
+    this will run the `automate-git.py` script and start downloading the sources needed to build `CEF` into  `c:\cefsource\source` folder.
+    The version of `CEF` that will be downloaded is the Dev Channel (`master`)
 
-If you need to download a different branch of `CEF`, use:
+    This script will run for a long time ( hours ) and when it is done you will find the `Chromium` and `CEF` sources in your `c:\cefsource\source` folder, 
 
-```
-python automate-git.py --download-dir=c:\cefsource\source --branch=branch_number_here --depot-tools-dir=c:\cefsource\depot_tools
-```
+8. Test your new `CEF` build using the `cefclient` test application (`c:\cefsource\source\chromium\src\out\Release\cefclient.exe`)
 
-example
+9. Copy the binary distributions to a safe place (`C:\cefsource\source\chromium\src\cef\binary_distrib`). It will be needed to repackage using the `cef-binary` project.
 
-```
-python automate-git.py --download-dir=c:\cefsource\source --branch=2272
-```
+10. Rinse and repeat building the `x64` variation by appending the `--x64-build` command line argument.
 
-will download and build the cef branch # 2272
+11. Copy the `x64` `binary_distrib` folder.
 
-By default the script builds a `32bit` version, to build a `64bit` version append the `--x64-build` command line argument.
+12. Use the [cef-binary build instructions](https://github.com/cefsharp/cef-binary/wiki) with your newly created `x86` and `x64` packages to repackage `CEF` for use with `CefSharp`.
 
-Note that this script will also download the corresponding version of `Chromium` which is needed to rebuild `CEF` from source.
-
-This script will run for a long time ( hours ) and when it is done you will find the `Chromium` and `CEF` sources in your `c:\cefsource\source` folder, binary distributions of `CEF` in `C:\cefsource\source\chromium\src\cef\binary_distrib`
-
-You can patch `CEF` if you would like, by dropping patches in the `C:\cefsource\source\chromium\src\cef\patch\patches`
-and editing `C:\cefsource\source\chromium\src\cef\patch\patch.cfg`
-
-#####To generate Visual Studio 2013 project files 
+### To generate Visual Studio 2013 project files 
 
 ```
 # at your dos command prompt type
@@ -71,5 +61,20 @@ cef_create_projects.bat
 when that batch file has finished running, you will find the Visual Studio 2013 solution `cef.sln` under
 `C:\cefsource\source\cef` and all of the `CEF` Visual Studio Project files.
 
+### Building a specific `CEF` Branch
+If you need to build a different branch of `CEF`, use:
+
+```
+python automate-git.py --download-dir=c:\cefsource\source --depot-tools-dir=c:\cefsource\depot_tools --branch=branch_number_here
+```
+
+#####Example of building the `2272` branch
+
+```
+python automate-git.py --download-dir=c:\cefsource\source --depot-tools-dir=c:\cefsource\depot_tools --branch=2272
+```
+
 **Notes**
 - `automate-git.py` will automatically download `depot_tools` by default. If you already have `Python 2.7` installed on your machine you can skip download `depot_tools` and just execute the script.
+- You can patch `CEF` if you would like, by dropping patches in the `C:\cefsource\source\chromium\src\cef\patch\patches` and editing `C:\cefsource\source\chromium\src\cef\patch\patch.cfg` (Specific details of patching are outside the scope of this tutorial).
+- The automated build script will also download the corresponding version of `Chromium` which is needed to build `CEF` from source, including temporary files your look at `> 40gb` in free space required for the latest `CEF` `master` build at time of writing.
