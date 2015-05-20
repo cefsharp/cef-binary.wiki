@@ -36,13 +36,11 @@ The downloading/building of `CEF` is very much an automated process. (Generating
     ```
 
     this will run the `automate-git.py` script and start downloading the sources needed to build `CEF` into  `c:\cefsource\source` folder.
-    The version of `CEF` that will be downloaded is the Dev Channel (`master`)
-
-    This script will run for a long time ( hours ) and when it is done you will find the `Chromium` and `CEF` sources in your `c:\cefsource\source` folder, 
+    The version of `CEF` that will be downloaded is the Dev Channel (`master`). Be warned the build will take many hours to complete and download `3-4gb`.
 
 8. Test your new `CEF` build using the `cefclient` test application (`c:\cefsource\source\chromium\src\out\Release\cefclient.exe`)
 
-9. Copy the binary distributions to a safe place (`C:\cefsource\source\chromium\src\cef\binary_distrib`). It will be needed to repackage using the `cef-binary` project.
+9. Copy the `binary_distrib` folder to a safe place (`C:\cefsource\source\chromium\src\cef\binary_distrib`). It will be needed to repackage using the `cef-binary` project.
 
 10. Rinse and repeat building the `x64` variation by appending the `--x64-build` command line argument.
 
@@ -74,7 +72,11 @@ python automate-git.py --download-dir=c:\cefsource\source --depot-tools-dir=c:\c
 python automate-git.py --download-dir=c:\cefsource\source --depot-tools-dir=c:\cefsource\depot_tools --branch=2272
 ```
 
-**Notes**
+### Notes
 - `automate-git.py` will automatically download `depot_tools` by default. If you already have `Python 2.7` installed on your machine you can skip download `depot_tools` and just execute the script.
 - You can patch `CEF` if you would like, by dropping patches in the `C:\cefsource\source\chromium\src\cef\patch\patches` and editing `C:\cefsource\source\chromium\src\cef\patch\patch.cfg` (Specific details of patching are outside the scope of this tutorial).
 - The automated build script will also download the corresponding version of `Chromium` which is needed to build `CEF` from source, including temporary files your look at `> 40gb` in free space required for the latest `CEF` `master` build at time of writing.
+
+### TODO
+- Investigate other build options like `--no-debug-build` and `--minimal-distrib`
+- Create powershell script to download relevant pieces, setup `depot_tools`, set environment variables and execute auto build script
