@@ -82,4 +82,5 @@ when that batch file has finished running, you will find the `VS2013 Solution` `
 
 ### TODO
 - Investigate other build options like `--no-debug-build` and `--minimal-distrib`
+- Add `--no-update` to look at speeding up build process.
 - Create powershell script to download relevant pieces, setup `depot_tools`, set environment variables and execute auto build script
