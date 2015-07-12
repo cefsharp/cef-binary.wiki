@@ -85,3 +85,5 @@ when that batch file has finished running, you will find the `VS2013 Solution` `
 - Add `--no-update` to look at speeding up build process.
 - Create powershell script to download relevant pieces, setup `depot_tools`, set environment variables and execute auto build script
 - Review https://groups.google.com/forum/#!searchin/cefsharp/GYP_DEFINES|sort:relevance/cefsharp/BJLMXl9c204/HMJlp8mZzF0J and add note about building with `mp3` support (also need to include a statement about how the user needs to deal with the licensing implications).
+- Add section about building `cefclient` and `verbose` builds with logging (--build-tests --client-distrib --verbose-build --build-log-file)
+- Add manual compile example e.g. `D:\projects\cef\2272\chromium\src> ninja -v -Cout\Debug_x64 cefclient cef_unittests`
