@@ -4,7 +4,7 @@ Repackaging `CEF` for use with `CefSharp` is relatively easy, the steps below sh
 
 **Requirements**
 - [cmake](http://www.cmake.org/) (Only Required for branches >= `2272` and build.ps1 for `2171.2069`)
-- Visual Studio 2012 Pro Update 4 or Visual Studio 2013 Pro/Community Update 4
+- Visual Studio 2013 Pro/Community Update 5 or Visual Studio 2015 Pro/Community Update 1
 - Powershell
 
 **Steps to build**
