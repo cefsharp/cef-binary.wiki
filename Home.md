@@ -1,6 +1,6 @@
-##Building `cef-binary` `Nuget` packages
+## Building cef-binary Nuget packages
 
-####Requirements
+#### Requirements
 - [cmake](http://www.cmake.org/)
 - [7Zip](http://www.7-zip.org/download.html)
 - Visual Studio 2013 Pro/Community Update 5 or Visual Studio 2015 Pro/Community Update 1
