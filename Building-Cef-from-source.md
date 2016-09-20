@@ -1,3 +1,5 @@
+**This Article is no longer updated, and is only here for references purposes**
+
 `CEF` provides detailed instructions for downloading an building from source. This article attempts to provide an abridged version relevant to building `CEF` on `Windows` which can later be repackaged for use with `CefSharp`. I suggest reading this tutorial in it's entirety before going too far (I'd kick off the `depot_tools` download and then keep reading).
 
 - [CEF Branching and Building](https://bitbucket.org/chromiumembedded/cef/wiki/BranchesAndBuilding.md#markdown-header-automated-method)
